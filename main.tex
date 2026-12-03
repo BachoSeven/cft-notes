@@ -1596,7 +1596,7 @@ so that $\Gal(L^S|K)\cong \mathcal{O}_S^\times / \mathcal{O}_S^{\times n} \cong 
 		We say that $S$ is \emph{large enough} if it contains all infinite places, and a finite set of places corresponding to prime ideals $P_v$ that generate the ideal class group of $K$.
 \end{defn}
 
-\begin{prop}
+\begin{prop}\label{prop:globalnorm}
 		Suppose that $\mu_n\subset K$ and $S$ is large enough. Then, $N_{L^S|K}(C_{L^S})$ is the image of
 		\[
 			E^S_n\coloneqq \prod_{v\in S} K_v^{\times n} \times \prod_{v\notin S} U_{K_v} \subset I_K.
@@ -1637,7 +1637,91 @@ So, it must contain $E^S_n$, and thus $H\supset N_{L^S|K}(C_{L^S})$. By the prev
 				% TODO: foto
 		\end{enumerate}
 \end{proof}
-	
+
+% 03/12/2026
+
+\begin{proof}[Proof of Proposition \ref{prop:globalnorm}]
+We show that $E^S_n\subset N_{L^S|K}(I_{L^S})$, from which the result follows by taking the image in $C_K$. 
+
+For $v\in\Omega_K$ let $w$ be a place of $L^S$ above $v$, and consider the decomposition group $\Gal(L^S_w|K_v)\subset \Gal(L^S|K)$, which is killed by $n$. By the local reciprocity isomorphism, we have
+\[
+	\Gal(L^S_w|K_v) \cong K_v^\times / N_{L^S_w|K_v}(L^S_w{}^\times),
+\]
+so that $K^{\times n}_v \subset N_{L^S_w|K_v}(L^S_w{}^\times)$. We apply this to $v\in S$, while for $v\notin S$ we know that $v$ is unramified in $L^S|K$, so that $U_{K_v} \subset N_{L^S_w|K_v}(L^S_w{}^\times)$ because in an unramified extension every unit is a norm.
+
+By global reciprocity, we know that $C_K / N_{L^S|K}(C_{L^S}) \cong \Gal(L^S|K)$, and these groups have order $n^{|S|}$; therefore it's enough to show that $C_K / E^S_n K^\times$ has order at most $n^{|S|}$.
+So we have to compute
+\[
+	\left|C_K / E^S_n K^\times\right| = \left|I_K / E^S_n K^\times\right| = \left|I^S / E^S_n K^\times\right|,	
+\]
+where the last equality follows from the first part of the previous lemma. Now, we split up this computation with the following exact sequences and the snake lemma:
+\[
+\begin{tikzcd}
+		0 \arrow[r] & E^S_n\cap K^\times \arrow[r] \ar[d,hook]& K^\times \arrow[r] \ar[d,hook]& (E^S_n K^\times) / K^\times \arrow[r]\ar[d,hook] & 0\\ 
+		0 \arrow[r] & I^S\cap K^\times \arrow[r] & I^S \arrow[r] & (I^S K^\times) / K^\times \arrow[r] \ar[d]\to & 0\\
+		0\arrow[r] &\coker\ar[r] &\coker\ar[r] & (I^S K^\times) / (E^S_n K^\times) \arrow[r] & 0
+\end{tikzcd}
+\]
+Therefore, 
+\[
+	I^S K^\times/ E^S_n K^\times \cong (I^S / E^S_n) / (I^S \cap K^\times / E^S_n \cap K^\times),
+\]
+but since $I^S \cap K^\times = \mathcal{O}_S^\times$ and $E^S_n \cap K^\times = \mathcal{O}_S^{\times n}$ by the second part of the lemma, we have
+\[
+	\left|I^S \cap K^\times / E^S_n \cap K^\times\right| = \left|\mathcal{O}_S^\times / \mathcal{O}_S^{\times n}\right| = n^{|S|}.
+\]
+Finally, we have to show that $|I^S / E^S_n|=n^{2|S|}$. We know that $I^S/E^S_n=\prod_{v\in S} K_v^\times / K_v^{\times n}$, and we need the following lemma:
+\begin{lem}
+		If $K_v|\Q_p$ is a finite extension, then
+		\[
+			|K_v^\times / K_v^{\times n}| = n\cdot |\mu_n(K_v)|\cdot p^{v_p(n)\cdot [K_v:\Q_p]}.
+		\]
+		Thus, if $\mu_n\subset K_v$ this amounts to $n^2 \cdot p^{v_p(n)\cdot [K_v:\Q_p]}$.
+\end{lem}
+\begin{proof}
+		We know that
+		\[
+			K_v^\times / K_v^{\times n} \cong \Z / n\Z \times U_{K_v} / n U_{K_v},
+		\]
+		and a fact is that $U_{K_v}$ contains a subgroup $V_{K_v}$ of finite index such that $V_{K_v}\cong \Z_p^{[K_v:\Q_p]}$ (see the notes for how to show this using the $p$-adic logarithm).
+		Now, we have the following commutative diagram with exact rows
+		\[
+			\begin{tikzcd}
+					0 \arrow[r] & V_{K_v} \arrow[r] \arrow[d, "n", hook] & U_{K_v} \arrow[r] \arrow[d, "n"] & U_{K_v}/V_{K_v} \arrow[r] \arrow[d, "n"] & 0\\
+					0 \arrow[r] & V_{K_v} \arrow[r] & U_{K_v} \arrow[r] & U_{K_v}/V_{K_v} \arrow[r] & 0,
+			\end{tikzcd}
+		\]
+		and by counting orders via the snake lemma (using the fact that the kernel and cokernel of the righmost vertical map must have the same order), we get
+		\[
+			|\mu_n{K_v}|\cdot |V_{K_v} / n V_{K_v}| = |U_{K_v} / n U_{K_v}|,
+		\]
+		and this concludes since $|V_{K_v} / n V_{K_v}| = |(\Z_p / n \Z_p)^{[K_v:\Q_p]}| = p^{v_p(n)\cdot [K_v:\Q_p]}$.
+\end{proof}
+From this, we get that $$\prod_{v\in S_f} |K_v^\times / K_v^{\times n}| = n^{2|S_f|}\cdot n^{[K:\Q]},$$
+where $S_f=S\setminus \Omega_\infty$. For $n>2$, since $\mu_n\subset K$ we have no real places, so $[K:\Q]=2|\Omega_\infty|=2-(|S|-|S_f|)$, and thus
+\[
+	\prod_{v\in S} |K_v^\times / K_v^{\times n}| = n^{2|S_f|}\cdot n^{[K:\Q]} = n^{2|S_f|}\cdot n^{2|\Omega_\infty|} = n^{2|S|}.
+\]
+\end{proof}
+
+\begin{thm}\label{thm:globalreciprocitysurj}
+		The global reciprocity map $\widetilde{\rho}_K: C_K \to G_K^\text{ab}$ is continuous and surjective, and its kernel is the connected component of the identity $C_K^0\subset C_K$, so that it induces an isomorphism of topological groups
+		\[
+			C_K / C_K^0 \cong G_K^\text{ab}.	
+		\]
+\end{thm}
+\begin{rmk}
+		We have that $$C^0_K\cong ((\widehat{\Z}\times \R)/\Z)^{r+s-1})\times (\mathbb{S}^1)^2\times \R^\times_{>0},$$ where $r$ is the number of real places and $s$ is the number of complex places of $K$. In particular, $C^0_K$ is divisible, and since $G_K^\text{ab}$ is profinite, we have that $C_K^0$ is the maximal divisible subgroup of $C_K$. In particular, we get that $\widehat{\rho}_{K,n}: C_K / n \to G_K^\text{ab} / n$ is an isomorphism for all $n>0$.
+\end{rmk}
+
+\begin{lem}[Key Lemma for the Theorem]
+		There exists a (non-canonical) decomposition $C_K\cong C_K^1 \times \R_{>0}$, where $C_K^1$ is a compact group.
+\end{lem}
+\begin{proof}[Proof of Theorem \ref{thm:globalreciprocitysurj}]
+Continuity is an easy exercise. For surjectivity, notice that the image of the connected subspace $\R_{>0}\subset C_K$ is trivial in the totally disconnected group $G_K^\text{ab}$ (the same argument shows that the image of $C_K^0$ is trivial), so by the lemma the image of $C_K$ is the same as the image of $C_K^1$, which is compact and thus closed since $G_K^\text{ab}$ is Hausdorff. Since we know that $\widetilde{\rho}_K$ is surjective at the level of finite quotients, this means that it has dense image, and thus it must be surjective.
+
+Finally, by the lemma $C_K^1$ surjects onto $C_K / C_K^0$ (as $\R^{\times}_{>0}\subset C_K^0$), so this is a compact group, but it is also totally disconnected and thus profinite; in particular the intersection of all open subgroups of finite index is trivial. Now suppose $x\in C_K/C^0_K$ is not $0$. Then, there exists some $\overline{U}$ in $C_K/C^0_K$ open of finite index such that $x$ is not $0$ modulo $\overline{U}$. Let $U\subset C_K$ be the preimage of $\overline{U}$, which is open of finite index; by the existence theorem, $U=N_{L|K}(C_L)$ for some finite abelian extension $L|K$, and thus $x$ is not in the kernel of $\widetilde{\rho}_{L|K}$, which concludes.
+\end{proof}	
 
 \begin{thebibliography}{9}
 	\bibitem{milne} James S. Milne, \emph{Class field theory}, \url{https://www.jmilne.org/math/CourseNotes/CFT.pdf}.
