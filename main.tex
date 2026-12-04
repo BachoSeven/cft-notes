@@ -1714,14 +1714,178 @@ where $S_f=S\setminus \Omega_\infty$. For $n>2$, since $\mu_n\subset K$ we have 
 		We have that $$C^0_K\cong ((\widehat{\Z}\times \R)/\Z)^{r+s-1})\times (\mathbb{S}^1)^2\times \R^\times_{>0},$$ where $r$ is the number of real places and $s$ is the number of complex places of $K$. In particular, $C^0_K$ is divisible, and since $G_K^\text{ab}$ is profinite, we have that $C_K^0$ is the maximal divisible subgroup of $C_K$. In particular, we get that $\widehat{\rho}_{K,n}: C_K / n \to G_K^\text{ab} / n$ is an isomorphism for all $n>0$.
 \end{rmk}
 
+\begin{defn}
+		Let $I_K^1\subset I_K$ be the kernel of the norm map
+		\begin{align*}
+				N: I_K &\to \R_{>0} \\
+					\underline{a}=(a_v)_v &\mapsto \prod_{v\in \Omega_K} |a_v|_v,
+		\end{align*}
+		where:
+		\begin{itemize}
+				\item for $v$ finite corresponding to a prime ideal $P_v\subset \mathcal{O}_K$, $|a_v|_v\coloneqq |\mathcal{O}_K / P_v|^{-v(a_v)}$;
+				\item for $v$ real, $|a_v|_v\coloneqq |\iota_v(a_v)|$ where $\iota_v: K_v \xrightarrow{\sim} \R$ is the embedding corresponding to $v$;
+				\item for $v$ complex, $|a_v|_v\coloneqq |\iota_v(a_v)|^2$ where $\iota_v: K_v \xrightarrow{\sim} \C$ is the embedding corresponding to $v$.
+		\end{itemize}
+		With this convention, the product formula holds:
+		\[
+			\prod_{v\in \Omega_K} |a|_v = 1 \quad \forall\, a\in K^\times,	
+		\]
+		and since $N$ induces a map $\overline{N}: C_K \to \R_{>0}$, we can define
+		\[
+			C_K^1 \coloneqq \ker(\overline{N}) = I_K^1 / K^\times \subset C_K.	
+		\]
+\end{defn}
 \begin{lem}[Key Lemma for the Theorem]
 		There exists a (non-canonical) decomposition $C_K\cong C_K^1 \times \R_{>0}$, where $C_K^1$ is a compact group.
 \end{lem}
+\begin{proof}
+		We need to check that $C_K$ contains copies of $\R_{>0}$ that intersect $C_K^1$ trivially. Suppose $K$ has a real place $v$; then the composition
+		\[
+			\R_{>0} \hookrightarrow \R^\times \xhookrightarrow{a_v\mapsto (1,\ldots,1,a_v,1,\ldots)} I_K \hookrightarrow C_K \overset{\overline{N}}{\hookrightarrow} \R_{>0}
+		\]
+		is the identity, so $\R_{>0}$ must embeds into $C_K$ and surject on itself via the norm map. If there are only complex places, then
+		\[
+			\R_{>0} \xhookrightarrow{a_v\mapsto \sqrt{a_v}} \C^\times \to I_K \hookrightarrow C_K \overset{\overline{N}}{\hookrightarrow} \R_{>0}
+		\]
+		is again the identity by definition of $||\cdot||_v$.
+
+		For compactness, notice that
+		\[
+			I_K / (\prod_{v\in \Omega_f} U_{K_v} \times \prod_{v\in \Omega_\infty} K_v^\times) \cong \bigoplus_{v\in \Omega_f} \Z \eqqcolon \mathcal{J}_K,
+		\]
+		is the group of fractional ideals of $K$, and if $K^1_\infty=\{a\in K^\times : |a|_v=1 \text{ for all } v\in \Omega_\infty\}$, we have an exact sequence
+		\[
+			0\to \prod_{v\in \Omega_f} U_{K_v}\times K^1_\infty \to I_K^1 \to \mathcal{J}_K \to 0,
+		\]
+		and in turn
+		\[
+			0\to \prod_{v\in \Omega_f} U_{K_v}\times K^1_\infty / \mathcal{O}_K^\times \to C_K^1 \to \mathcal{J}_K / \mathcal{P}_K \to 0,
+		\]
+		where the last term is the ideal class group $\operatorname{Cl}(K)$, which is finite.
+		
+		Lastly, the first term is compact because, as in the proof of Dirichlet's unit theorem where the map
+		\begin{align*}
+			L: K^1_\infty &\to H\coloneqq \{(x_v)\in \R^{r+s} : \sum x_v = 0\}\\
+			(a_v)& \mapsto (\log |a_v|_v)
+		\end{align*}
+		sends $\mathcal{O}_K^\times$ to a lattice in $H$, we have a fundamental parallapiped $P\subset H$ which is compact, and $L^{-1}(P)$ is also compact because it is an extension of $P$ and $$\ker(L)=\{(a_v)\in K^1_\infty : |a_v|_v=1\}=\{\pm 1\}^r\times (\mathbb{S}^1)^s,$$ which is compact.
+		Finally, we have a surjection $$L^{-1}(P)\times \prod_{v\in \Omega_f} U_{K_v} \to \prod_{v\in \Omega_f} U_{K_v}\times K^1_\infty / \mathcal{O}_K^\times,$$ which shows that the latter is compact.
+\end{proof}
+
 \begin{proof}[Proof of Theorem \ref{thm:globalreciprocitysurj}]
 Continuity is an easy exercise. For surjectivity, notice that the image of the connected subspace $\R_{>0}\subset C_K$ is trivial in the totally disconnected group $G_K^\text{ab}$ (the same argument shows that the image of $C_K^0$ is trivial), so by the lemma the image of $C_K$ is the same as the image of $C_K^1$, which is compact and thus closed since $G_K^\text{ab}$ is Hausdorff. Since we know that $\widetilde{\rho}_K$ is surjective at the level of finite quotients, this means that it has dense image, and thus it must be surjective.
 
 Finally, by the lemma $C_K^1$ surjects onto $C_K / C_K^0$ (as $\R^{\times}_{>0}\subset C_K^0$), so this is a compact group, but it is also totally disconnected and thus profinite; in particular the intersection of all open subgroups of finite index is trivial. Now suppose $x\in C_K/C^0_K$ is not $0$. Then, there exists some $\overline{U}$ in $C_K/C^0_K$ open of finite index such that $x$ is not $0$ modulo $\overline{U}$. Let $U\subset C_K$ be the preimage of $\overline{U}$, which is open of finite index; by the existence theorem, $U=N_{L|K}(C_L)$ for some finite abelian extension $L|K$, and thus $x$ is not in the kernel of $\widetilde{\rho}_{L|K}$, which concludes the proof.
-\end{proof}	
+\end{proof}
+
+Coming back to the existence theorem, we give the following definition:
+
+\begin{defn}
+		A \emph{modulus} is an element of the free abelian monoid generated by the places of $K$, i.e. a formal product
+		\[
+			\mathfrak{m} = \prod_{v\in \Omega_K} v^{n_v}, \quad n_v\in \Z_{\geq 0}
+		\]
+		where $n_v=0$ for all but finitely many $v$; if $n_v=0$ for all $v\in \Omega_\infty$, then $\mathfrak{m}$ corresponds to an ideal of $\mathcal{O}_K$.
+\end{defn}
+For a modulus $\mathfrak{m}$, we define $U_v^{(n_v)}\subset K_v^\times$ as
+\[
+	U_v^{(n_v)} \coloneqq \begin{cases}
+		U_{K_v}^{(n_v)} & v\in \Omega_f,\\
+		\R^\times & v\text{ real}, n_v=0,\\
+		\R_{>0}^\times & v \text{ real}, n_v>0,\\
+		\C^\times & v \text{ complex}.
+	\end{cases}	
+\]
+and we define accordingly
+\begin{gather}
+		I_K^{\mathfrak{m}} \coloneqq \prod_{v\in \Omega_K} U_v^{(n_v)} \subset I_K,\\
+		C_K^{\mathfrak{m}} \coloneqq I_K^{\mathfrak{m}} / K^\times \subset C_K.
+\end{gather}
+\begin{lem}
+		The open subgroups of finite index in $C_K$ are precisely the subgroups that contain $C_K^{\mathfrak{m}}$ for some modulus $\mathfrak{m}$.
+\end{lem}
+\begin{proof}
+		The reverse inclusion is clear, since $C_K^{\mathfrak{m}}$ is open and of finite index. For the other direction, notice that the $U^{(1)}_{K_v}$ form a basis of the topology of $K_v^\times$ for $v$ finite,  and that $\R_{>0}^\times,\R^\times,\C^\times$ are the only open subgroups of finite index as $\R^\times_{>0}$ and $\C^\times$ are divisible.
+\end{proof}
+
+\begin{defn}
+		The \emph{ray class field} associated with a modulus $\mathfrak{m}$ is the finite abelian extension $K^{\mathfrak{m}}\supset K$ such that
+		\[
+			C_K / C_K^{\mathfrak{m}} \xrightarrow{\sim} \Gal(K^{\mathfrak{m}}|K).
+		\]
+
+		Moreover, when $\mathfrak{m}=1$ the associated ray class field is called the \emph{Hilbert class field} of $K$, and we denote it by $H_K$.
+\end{defn}
+\begin{cor}
+		By the lemma, every finite abelian extension of $K$ is contained in some ray class field $K^{\mathfrak{m}}$.
+\end{cor}
+\begin{defn}\
+		\begin{itemize}
+				\item When $\mathfrak{m}=1$, 
+				\[
+					I_K^{\mathfrak{m}} = \prod_{v\in \Omega_f} U_{K_v} \times \prod_{v\in \Omega_\infty} K_v^\times,
+				\]
+				and we have $I_K/I_K^{\mathfrak{m}} \cong \mathcal{J}_K$, while the Galois group is isomorphic to the ideal class group: $\Gal(H_K|K) \cong C_K/ C_K^{\mathfrak{m}} \cong \operatorname{Cl}(K)$.
+				\item If $K=\Q$, a modulus is just a positive integer $m$ or the product $m\cdot \infty$ (or with some power of $\infty$), and the latter corresponds to the ray class field (exercise)
+				\[
+					\Q^{m\cdot \infty} = \Q(\mu_m).
+				\]
+		\end{itemize}
+\end{defn}
+
+There is a divisibility relation on moduli: for $\mathfrak{m}=\prod v^{n_v}$, define $v(\mathfrak{m})=n_v$, and we say that $\mathfrak{m}\mid\mathfrak{m}^\prime$ if $v(\mathfrak{m})\leq v(\mathfrak{m}^\prime)$ for all $v$. 
+
+\begin{defn}
+		If $L|K$ is finite abelian, the \emph{conductor} of $L$ is
+		\[
+			\mathfrak{f} \coloneqq \min\{\mathfrak{m} : L\subset K^{\mathfrak{m}}\},
+		\]
+		where the minimum is taken with respect to the partial order, i.e. it is a $\gcd$.
+\end{defn}
+
+\begin{prop}
+		\[
+			\mathfrak{f}=\prod_v v^{\mathfrak{f}_v},
+		\]
+		where 
+		\[
+			\mathfrak{f}_v = \begin{cases}
+				\min\{n: U_{K_v}^{(n)} \subset \ker(\rho_{L_w|K_v})\} & v\in \Omega_f,\\
+				0 & v\in \Omega_\infty \text{ and } L_w=K_v,\\
+				1 & v\in \Omega_\infty \text{ and } K_v=\R, L_w=\C.\\
+			\end{cases}
+		\]
+\end{prop}
+\begin{proof}
+		It's enough to prove that for every modulus $\mathfrak{m}$, $$(L\subset K^\mathfrak{m} \iff) \; C_K^{\mathfrak{m}}\subset \ker(\widetilde{\rho}_{L|K}) \iff U_v^{(n_v)}\subset \ker(\widetilde{\rho}_{L_w|K_v})$$ for all $v$. 
+
+		For this, it's enough to show that if we identify $K^\times_v$ with its image in $C_K$ via the injective composition $K_v^\times \hookrightarrow I_K \twoheadrightarrow C_K$, then
+		\[
+			\ker(\widetilde{\rho}_{L|K})\cap K_v^\times = \ker(\rho_{L_w|K_v}).
+		\]
+		Recall that $\widetilde{\rho}_{L|K}$ is induced by
+		\[
+			\rho_{L|K}: I_K \to G_K^\text{ab} \to \Gal(L|K),
+		\]
+		and since $\rho_{L|K}=\prod_v \rho_{L_w|K_v}$ we can check the inclusion on each component. We have an obvious inclusion $$\ker(\rho_{L_w|K_v})\subset \ker(\widetilde{\rho}_{L|K})\cap K_v^\times,$$
+		and for the other direction notice that if $\underline{a}_v=(1,\ldots,1,a_v,1,\ldots)$ represents an element in the RHS, then $\underline{a}_v=\underline{b}\cdot\underline{c}$ for some $\underline{b}\in \ker(\rho_{L|K})$ and $\underline{c}=(c,c,c,\dots)$ for some $c\in K^\times$. But then,
+		\[
+			\rho_{L_w|K_v}(a_v) = \rho_{L|K}(\underline{a}_v) = \rho_{L|K}(\underline{b})+ \rho_{L|K}(\underline{c}) = 0+0,
+		\]
+		where $\underline{b}$ goes to $0$ by assumption and $\underline{c}$ goes to $0$ by the reciprocity law.
+\end{proof}
+\begin{cor}
+		If $v$ is a finite place, then $v$ ramifies in $L$ if and only if $v\mid \mathfrak{f}$.
+\end{cor}
+In particular, $v \nmid \mathfrak{f}$ if and only if $U_{K_v}\subset \ker(\rho_{L_w|K_v})$, and we know that if $L_w|K_v$ is unramified then this holds, and the converse also holds.
+
+For $\mathfrak{m}=1$, we get:
+\begin{cor}
+		The Hilbert class field $H_K$ is the maximal unramified abelian extension of $K$ in which real places split into 2 complex places.
+\end{cor}
+\begin{rmk}
+		The principal ideal theorem states that every ideal of $\mathcal{O}_K$ becomes principal in $\mathcal{O}_{H_K}$.
+\end{rmk}
 
 \begin{thebibliography}{9}
 	\bibitem{milne} James S. Milne, \emph{Class field theory}, \url{https://www.jmilne.org/math/CourseNotes/CFT.pdf}.
