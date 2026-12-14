@@ -371,7 +371,7 @@ Inflation and restriction are related in low degrees as follows (the general sta
 		(1) is an exercise with $1$-cocycles. For (2), embed $A$ in the co-induced module $M^G(A)=\Hom(\Z[G],A)$ and let $C_A$ be the cokernel. Since $H^1(H,A)=0$, the sequence $0\to A^H\to M^G(A)^H\to C_A^H\to0$ is exact, and as $M^G(A)$ has trivial $G$- and $H$-cohomology and $M^G(A)^H\cong M^{G/H}(A)$ has trivial $G/H$-cohomology, the connecting maps identify the sequence (1) for $C_A$ with the sequence (2) for $A$.
 \end{proof}
 
-\subsection{Profinite groups}
+\subsection{Profinite groups and their cohomology}
 
 Let $G=\varprojlim G_\alpha$ be a profinite group (that is, an inverse limit of finite groups). This is a topological group, whose topology is induced by the discrete topology on the finite groups $G_\alpha$. 
 
@@ -389,7 +389,6 @@ We have natural continuous maps $\pi_\alpha:G\to G_\alpha$, and their kernels $U
 		\item The inverse limit of a system of finite groups is compact and totally disconnected. With compact here we also include the Hausdorff property: Hausdorffness holds because $G$ is a closed subspace of a product of discrete spaces, while compactness follows from Tychonoff's theorem. Moreover, the open subgroups of $G$ are exactly the closed subgroups of finite index.
 	\end{itemize}	
 \end{rmk}
-\subsection{Cohomology of profinite groups}
 Let $G=\varprojlim G_\alpha$ be a profinite group, and let $A$ be a \textit{continuous} $G$-module, i.e. an abelian group with an action of $G$ by automorphisms such that $\forall a\in A$, the stabilizer $G_a$ is open in $G$ (exercise: this is equivalent to the map $G\times A\to A$ being continuous, where $A$ has the discrete topology). In particular, if $G_\alpha=G/U_\alpha$, then $A^{U_\alpha}$ is a $G_\alpha$-module, and we define:
 \begin{defn}
 	\[
@@ -1404,7 +1403,7 @@ so we have to prove $\rho_{M|L}(\sigma(x))=\rho_{M|L}(x)$. But $N_{L|K}(x\cdot \
 
 Finally, every finite index subgroup $H\subset K^\times$ contains $K^{\times n}$ for $n=[K^\times:H]$, so $(3)$ gives a finite abelian $L|K$ with $H=N_{L|K}(L^\times)$; uniqueness and the bijection follow from Corollary \ref{cor:normgroups}.
 \end{proof}
-\subsection{Consequences and the Kronecker--Weber theorem}
+\subsection{The Kronecker--Weber theorem}
 We first make the reciprocity map explicit for unramified extensions.
 \begin{prop}\label{prop:unramrec}
 		If $L|K$ is a finite unramified extension, then $\rho_{L|K}(b)=F^{v(b)}$ for all $b\in K^\times$, where $F$ is the Frobenius.
@@ -1541,7 +1540,6 @@ If $L|K$ is a finite extension, there is a norm map $N_{L|K}:I_L\to I_K$, define
 		If $L|K$ is finite abelian, then $N_{L|K}(I_L)\subset\ker(\rho_{L|K})$.
 \end{cor}
 
-\subsection{Proof of the reciprocity law}
 Notice that, for $K=\Q$, the idele group is just
 \[
 	I_\Q = \widehat{U}_\Q \times \Q^\times \times \R_{>0},
@@ -1634,7 +1632,7 @@ Unfortunately, corestriction does not commute with the cup product, but by the a
 \]
 which proves the reciprocity law for $K$.
 
-\subsection{The idele class group}
+\subsection{The global reciprocity isomorphism}
 \begin{defn}
 		The \emph{idele class group} of a number field $K$ is the quotient
 		\[
@@ -1914,7 +1912,6 @@ where $S_f=S\setminus \Omega_\infty$: indeed, $\prod_{v\mid p}p^{v_p(n)[K_v:\Q_p
 For $n=2$, if $K$ has $r$ real and $s$ complex places, then each real place contributes $|\R^\times/\R^{\times 2}|=2$ and each complex place $1$, so the product is $2^{2|S_f|}\cdot 2^{r+2s}\cdot 2^r=2^{2|S_f|+2(r+s)}=n^{2|S|}$ again.
 \end{proof}
 
-\subsection{Kernel of the reciprocity map}
 \begin{thm}\label{thm:globalreciprocitysurj}
 		The global reciprocity map $\widetilde{\rho}_K: C_K \to G_K^\text{ab}$ is continuous and surjective, and its kernel is the connected component of the identity $C_K^0\subset C_K$, so that it induces an isomorphism of topological groups
 		\[
