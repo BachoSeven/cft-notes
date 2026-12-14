@@ -2101,7 +2101,7 @@ For $\mathfrak{m}=1$, we get:
 
 % 10/12/2026
 \section{Zeta functions}\label{sec:analytic}
-In this section we prove the two missing facts on which the global reciprocity isomorphism rests: surjectivity of $\widetilde{\rho}_{L|K}$ and the inequality $|C_K/N_{L|K}(C_L)|\le [L:K]$. Both come from the analytic behaviour of zeta and $L$-functions near $s=1$.
+We now discuss $\zeta$- and $L$-functions. Looking at how they behave near $s=1$ will give us the two facts we still owe from the global theory: surjectivity of $\widetilde{\rho}_{L|K}$, and $|C_K/N_{L|K}(C_L)|\le [L:K]$.
 
 \subsection{Zeta functions}
 \begin{defn}
@@ -2114,7 +2114,7 @@ In this section we prove the two missing facts on which the global reciprocity i
 	If $\sum_{n\ge1} a_n n^{-s}$ converges at $s=s_0$, then it converges in the half-plane $\{\operatorname{Re}(s)>\operatorname{Re}(s_0)\}$, uniformly on compact subsets; in particular, it defines a holomorphic function there.
 \end{fact}
 \begin{lem}\label{lem:dirichletseries}
-	Let $A_n\coloneqq \sum_{k=1}^n a_k$, and suppose there are $C,\sigma_1>0$ such that $|A_n|\le Cn^{\sigma_1}$ for all $n$. Then $\sum_{n\ge1}a_nn^{-s}$ converges for $\operatorname{Re}(s)>\sigma_1$, uniformly on compact subsets of this half-plane (more precisely, uniformly on $\{\operatorname{Re}(s)\ge\sigma_1+\delta,\ |s|\le R\}$ for all $\delta,R>0$), and thus defines a holomorphic function on $\{\operatorname{Re}(s)>\sigma_1\}$.
+	Let $A_n\coloneqq \sum_{k=1}^n a_k$, and suppose there are $C,\sigma_1>0$ such that $|A_n|\le Cn^{\sigma_1}$ for all $n$. Then $\sum_{n\ge1}a_nn^{-s}$ converges for $\operatorname{Re}(s)>\sigma_1$, uniformly on $\{\operatorname{Re}(s)\ge\sigma_1+\delta,\ |s|\le R\}$ for all $\delta,R>0$; in particular it is holomorphic there.
 \end{lem}
 \begin{proof}
 	By Abel summation, for $m<n$ we have
@@ -2130,7 +2130,7 @@ In this section we prove the two missing facts on which the global reciprocity i
 	\[
 		\left|\sum_{k=m+1}^n a_kk^{-s}\right|\le C\left(n^{-\delta}+(m+1)^{-\delta}\right)+C|s|\int_{m+1}^{\infty}\frac{dx}{x^{1+\delta}} = C\left(n^{-\delta}+(m+1)^{-\delta}\right)+\frac{C|s|}{\delta}(m+1)^{-\delta}.
 	\]
-	This is small for $m,n\gg0$, uniformly for $|s|\le R$, and we conclude by the Cauchy criterion.
+	If $m,n\gg0$ this is small (uniformly for $|s|\le R$), and we are done by Cauchy.
 \end{proof}
 \begin{prop}\label{prop:zeta}\
 	\begin{enumerate}
@@ -2218,15 +2218,12 @@ In what follows, $P$ always denotes a non-zero prime ideal of $\OO_K$, i.e.\ $P\
 	\[
 		\zeta_K(s,c)\coloneqq\sum_{[I]=c}N(I)^{-s},\qquad\text{so that}\qquad \zeta_K(s)=\sum_{c\in\operatorname{Cl}(K)}\zeta_K(s,c).
 	\]
-	If $\zeta_K(s,c)=\sum_na_nn^{-s}$, then $\sum_{n\le N}a_n=\#\{I\in c: N(I)\le N\}$, and by a lattice point counting argument in the geometry of numbers (in the spirit of Minkowski's theorem) one shows
+	If $\zeta_K(s,c)=\sum_na_nn^{-s}$, then $\sum_{n\le N}a_n=\#\{I\in c: N(I)\le N\}$, and by Minkowski's theory (counting lattice points) one has
 	\[
 		\#\{I\in c: N(I)\le N\}=\kappa N+O\left(N^{1-\frac1d}\right),
 	\]
 	where the constant $\kappa>0$ only depends on $K$ (not on $c$). Therefore, if $\zeta_K(s,c)-\kappa\zeta(s)=\sum_n b_nn^{-s}$, we have $\left|\sum_{n\le N}b_n\right|\le C\cdot N^{1-\frac1d}$, so by Lemma \ref{lem:dirichletseries} this difference converges to a holomorphic function for $\operatorname{Re}(s)>1-\frac1d$. Hence $\zeta_K(s,c)=\kappa\zeta(s)+(\text{holomorphic})$ continues meromorphically to $\{\operatorname{Re}(s)>1-\frac1d\}$, with only a simple pole at $s=1$ (of residue $\kappa$, by Proposition \ref{prop:zeta}), and summing over $c$ gives the same for $\zeta_K(s)$.
 \end{proof}
-\begin{rmk}
-	The residue of $\zeta_K$ at $s=1$ is thus $h_K\kappa$, where $h_K=|\operatorname{Cl}(K)|$; computing $\kappa$ explicitly leads to the analytic class number formula, which we shall not need.
-\end{rmk}
 
 \subsection{Dirichlet density}
 \begin{notat}
@@ -2279,9 +2276,8 @@ Recall that for a set $A\subset\Spec(\OO_K)\setminus\{0\}$,
 \[
 	\delta(A)=\lim_{s\to1^+}\frac{\sum_{P\in A}N(P)^{-s}}{\sum_PN(P)^{-s}}=\lim_{s\to1^+}\frac{\sum_{P\in A}N(P)^{-s}}{\log\frac{1}{s-1}}.
 \]
-\begin{defn}
-	Let $H\subset C_K$ be an open subgroup of finite index, $P\in\Spec(\OO_K)\setminus\{0\}$ and $c_0\in C_K/H$. We say that $P\equiv c_0\pmod H$ if, denoting by $v=v_P$ the corresponding place, the image of $U_{K_v}$ in $C_K$ is contained in $H$ and a (any) prime element $\pi_v\in K_v^\times$ maps to $c_0$ in $C_K/H$ via $K_v^\times\to I_K\to C_K$, i.e.\ the class of the idele $(1,\ldots,1,\pi_v,1,\ldots)$ is $c_0$.
-\end{defn}
+\paragraph{Convention.} Let $H\subset C_K$ be an open subgroup of finite index, $P\in\Spec(\OO_K)\setminus\{0\}$ and $c_0\in C_K/H$. We say that $P\equiv c_0\pmod H$ if, denoting by $v=v_P$ the corresponding place, the image of $U_{K_v}$ in $C_K$ is contained in $H$ and a (any) prime element $\pi_v\in K_v^\times$ maps to $c_0$ in $C_K/H$ via $K_v^\times\to I_K\to C_K$, i.e.\ the class of the idele $(1,\ldots,1,\pi_v,1,\ldots)$ is $c_0$.
+
 Since $H$ is open, it contains the image of $U_{K_v}$ for all but finitely many $v$, so all but finitely many $P$ are congruent to some (unique) class modulo $H$. We write $1$ for the trivial class of $C_K/H$.
 \begin{exmp}\
 	\begin{enumerate}
@@ -2290,9 +2286,12 @@ Since $H$ is open, it contains the image of $U_{K_v}$ for all but finitely many 
 	\end{enumerate}
 \end{exmp}
 \begin{thm}\label{thm:densityH}
-	In the above situation, $\delta(\{P: P\equiv 1\pmod H\})$ exists and is equal to either $|C_K/H|^{-1}$ or $0$.
+	In the above situation, $\delta(\{P: P\equiv 1\pmod H\})$ exists, and
+	\[
+		\delta(P\equiv1\ (\mathrm{mod}\ H))=\begin{cases}|C_K/H|^{-1},\ \text{or}\\ 0.\end{cases}
+	\]
 \end{thm}
-Before proving it, let us draw the consequence we are after.
+\paragraph{Application.} Before proving the theorem, let us see what it gives for $H=N_{L|K}(C_L)$ with $L|K$ finite abelian.
 \begin{cor}[Second inequality]\label{cor:secondineq}
 	If $L|K$ is a finite abelian extension, then $|C_K/N_{L|K}(C_L)|\le[L:K]$. Hence $\overline{\rho}_{L|K}:C_K/N_{L|K}(C_L)\to\Gal(L|K)$ is an isomorphism.
 \end{cor}
@@ -2305,10 +2304,10 @@ Before proving it, let us draw the consequence we are after.
 	\[
 		\frac{1}{|C_K/N_{L|K}(C_L)|}\ge\frac{1}{[L:K]}\implies |C_K/N_{L|K}(C_L)|\le[L:K]=|\Gal(L|K)|.
 	\]
-	Recall now that $\widetilde{\rho}_{L|K}:C_K\to\Gal(L|K)$ factors through $C_K/N_{L|K}(C_L)$; since it is surjective by Corollary \ref{cor:surjectivity}, counting shows that $\overline{\rho}_{L|K}$ is an isomorphism.
+	Now recall that $\widetilde{\rho}_{L|K}:C_K\to\Gal(L|K)$ factors through $C_K/N_{L|K}(C_L)$, and it is surjective by Corollary \ref{cor:surjectivity}, so by counting, $\overline{\rho}_{L|K}$ is an isomorphism.
 \end{proof}
 
-To prove the theorem, suppose that $\mathfrak{m}$ is a modulus such that $C_K^{\mathfrak{m}}\subset H$, and let $\chi:C_K/C_K^{\mathfrak{m}}\to\C^\times$ be a character. If $P\nmid\mathfrak{m}$ (i.e.\ $v_P(\mathfrak{m})=0$), then $U_{K_{v_P}}\subset C_K^{\mathfrak{m}}$, so $P$ is congruent to a unique class $c_0$ modulo $C_K^{\mathfrak{m}}$, and we set $\chi(P)\coloneqq\chi(c_0)$.
+Let us now prove the theorem. Suppose that $\mathfrak{m}$ is a modulus such that $C_K^{\mathfrak{m}}\subset H$, and let $\chi:C_K/C_K^{\mathfrak{m}}\to\C^\times$ be a character. If $P\nmid\mathfrak{m}$ (i.e.\ $v_P(\mathfrak{m})=0$), then $U_{K_{v_P}}\subset C_K^{\mathfrak{m}}$, so $P$ is congruent to a unique class $c_0$ modulo $C_K^{\mathfrak{m}}$, and we set $\chi(P)\coloneqq\chi(c_0)$.
 \begin{defn}
 	The \emph{$L$-function} associated with $\chi$ is
 	\[
@@ -2377,18 +2376,18 @@ Note that for the trivial character, $L_{\mathfrak{m}}(s,1)=\zeta_K(s)\prod_{P\m
 	\[
 		\delta(P\equiv1\ (\mathrm{mod}\ H))=|C_K/H|^{-1}\Bigl(1-\sum_{\chi\ne1}m(\chi)\Bigr)\ge0.
 	\]
-	Hence at most one of the integers $m(\chi)\geq 0$ is non-zero (and then it equals $1$). If all of them are $0$, then $\delta(P\equiv1\ (\mathrm{mod}\ H))=|C_K/H|^{-1}$; if one is non-zero, it is $0$.
+	So at most one of the $m(\chi)$'s is non-zero (and then it is $1$). If they are all $0$ we get $|C_K/H|^{-1}$, and if one is non-zero we get $0$.
 \end{proof}
-Now everything in global class field theory is proven: by Corollaries \ref{cor:surjectivity} and \ref{cor:secondineq} the global reciprocity isomorphism holds, and with it the Existence Theorem (whose proof relied on it). So, if $H\subset C_K$ is open of finite index, there is a finite abelian extension $L|K$ with $H=N_{L|K}(C_L)$, and every prime $P$ that splits completely in $L|K$ satisfies $P\equiv1\pmod H$. Therefore $\delta(P\equiv1\ (\mathrm{mod}\ H))\ne0$, since it is $\ge\frac{1}{[L:K]}>0$, and the theorem gives:
+Now everything in global class field theory is proven: by Corollaries \ref{cor:surjectivity} and \ref{cor:secondineq} the global reciprocity isomorphism holds, and with it the Existence Theorem (whose proof relied on it). So, if $H\subset C_K$ is open of finite index, there is a finite abelian extension $L|K$ with $H=N_{L|K}(C_L)$, and every prime $P$ that splits completely in $L|K$ satisfies $P\equiv1\pmod H$. Therefore $\delta(P\equiv1\ (\mathrm{mod}\ H))\ne0$, since it is $\ge\frac{1}{[L:K]}>0$. So actually
 \[
-	\delta(P\equiv1\ (\mathrm{mod}\ H))=|C_K/H|^{-1}\quad\text{always.}
+	\delta(P\equiv1\ (\mathrm{mod}\ H))=|C_K/H|^{-1}\quad\text{always,}
 \]
-In other words, $m(\chi)=0$ for every $\chi\neq1$, i.e.\ $L_{\mathfrak{m}}(1,\chi)\ne0$ for all non-trivial characters $\chi$ of $C_K/C_K^{\mathfrak{m}}$ (apply the above to $H=\ker\chi$).
+i.e.\ $m(\chi)=0$ for all $\chi\neq1$ (in other words, $L_{\mathfrak{m}}(1,\chi)\ne0$).
 \begin{cor}
 	For all $c_0\in C_K/H$, we have $\delta(P\equiv c_0\ (\mathrm{mod}\ H))=|C_K/H|^{-1}$.
 \end{cor}
 \begin{proof}
-	Argue as above, using instead
+	Like above, using instead
 	\[
 		\sum_{\chi\in(C_K/H)^\vee}\chi(c_0)^{-1}\chi(c)=\begin{cases}|C_K/H| & c=c_0,\\0&\text{otherwise}\end{cases}
 	\]
@@ -2403,10 +2402,10 @@ In other words, $m(\chi)=0$ for every $\chi\neq1$, i.e.\ $L_{\mathfrak{m}}(1,\ch
 	\[
 		\delta(\{p\text{ prime}: p\equiv c_0\ (\mathrm{mod}\ m)\})=\frac{1}{|(\Z/m\Z)^\times|}=\frac{1}{\varphi(m)}.
 	\]
-	So we have proven a generalization of Dirichlet's theorem on primes in arithmetic progressions.
+	So we have proven (a generalized) Dirichlet's theorem on primes in arithmetic progressions.
 \end{exmp}
 \subsection{Chebotarev's density theorem}
-Suppose $H=N_{L|K}(C_L)$ with $L|K$ finite abelian, so that $|C_K/H|=[L:K]=|\Gal(L|K)|$. If $P\leftrightarrow v\in\Omega_f$ is unramified in $L$, then by \eqref{eq:unramifiedhilb} the local reciprocity map sends a prime element $\pi_v$ to the Frobenius $F_v\in\Gal(L_w|K_v)\subset\Gal(L|K)$ (and $U_{K_v}\subset N_{L_w|K_v}(L_w^\times)$). Thus, if $c_0\in C_K/H$ is such that $\overline{\rho}_{L|K}(c_0)=\sigma\in\Gal(L|K)$, then
+\paragraph{Application.} Suppose $H=N_{L|K}(C_L)$ with $L|K$ finite abelian, so that $|C_K/H|=[L:K]=|\Gal(L|K)|$. If $P\leftrightarrow v\in\Omega_f$ is unramified in $L$, then by \eqref{eq:unramifiedhilb} the local reciprocity map sends a prime element $\pi_v$ to the Frobenius $F_v\in\Gal(L_w|K_v)\subset\Gal(L|K)$ (and $U_{K_v}\subset N_{L_w|K_v}(L_w^\times)$). Thus, if $c_0\in C_K/H$ is such that $\overline{\rho}_{L|K}(c_0)=\sigma\in\Gal(L|K)$, then
 \[
 	P\equiv c_0\pmod H\iff F_v=\sigma.
 \]
