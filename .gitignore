@@ -1,7 +1,6 @@
 *.pdf
 *.toc
 *.log
-*.md
 *.blg
 *.synctex.gz
 quiver.sty
